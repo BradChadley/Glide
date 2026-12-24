@@ -1,30 +1,24 @@
 # Glide
-**0.16.1 fixes Set up protection:** the Windows rules step no longer fails with "Windows could not complete this protection step". 0.16 lets one desktop control several computers, each with its own Connect button and its own entry in Glide's Tailscale rule.
 
-A personal Windows remote desktop companion for RustDesk over Tailscale.
+Control your other Windows PCs from one desktop, over your own private network. Glide sets up RustDesk and Tailscale to work together, and gives each PC a Connect button.
 
-[Download Glide for Windows](https://github.com/BradChadley/Glide/releases/latest/download/Glide-Setup.msi)
+**[Download Glide for Windows](https://github.com/BradChadley/Glide/releases/latest/download/Glide-Setup.msi)** and install it once on each PC.
 
-Install once on each PC and use the new Glide shortcut. **Devices → Updates** then checks Glide, RustDesk and Tailscale together. Existing installed Glide 0.13 can update in-app.
+## What you need
 
-Prepare downloads while connected; finish the session and close the RustDesk viewer before installing. Windows may ask for approval. Update Glide on **both PCs before RustDesk** so both recognize the reviewed 1.5.3 runtime. Tailscale 1.104.6 is current at publication.
+- Windows 11, 64-bit, on each PC.
+- [RustDesk](https://rustdesk.com) and [Tailscale](https://tailscale.com), each installed with its own installer. You don't have to open anything on your router.
 
-Glide verifies its signed release feed, pinned RustDesk packages and official signed Tailscale installers. Host updates keep an encrypted configuration recovery copy and verify the running version, service and security settings afterward. Unconfirmed results offer verification and a redacted report. No automatic reboot, password reset, network-policy replacement or silent downgrade is requested.
+## Good to know
 
-Installers restart their services, so this is not a zero-downtime updater. Connection checks reduce interruption risk; do not start new sessions during installation, and finish other private-network activity first. Vendor and Windows automatic updates operate independently. Future RustDesk versions require a reviewed Glide release.
+- **Updates:** Devices → Updates checks Glide, RustDesk and Tailscale together. End your session first, and update Glide on both PCs before RustDesk. Glide 0.13 and newer update from there. Install anything older by hand once.
+- **An update cuts your connection for a moment,** because the program restarts.
+- **Windows may say the publisher is unknown.** The installer isn't signed.
+- **Not tried between real PCs yet:** controlling several PCs, moving files, phone access, and updating RustDesk or Tailscale from Glide. Glide's automatic tests all pass.
+- **Still have the old `Glide-Setup.exe` (0.12.0)?** Don't use it. Microsoft Defender flagged it, so it was taken down, and the cause was never found. The download above replaced it.
 
-Windows 11 x64 with .NET Framework 4.8 or later is the intended platform. Initial RustDesk and Tailscale installation uses their own installers. No router port forwarding is needed.
+## More
 
-## Verification and source
+[What was checked before this release](https://github.com/BradChadley/Glide/releases/latest/download/Release-verification.txt) · [All versions, with their source code](https://github.com/BradChadley/Glide/releases)
 
-[Release verification](https://github.com/BradChadley/Glide/releases/latest/download/Release-verification.txt) · [Source archive](https://github.com/BradChadley/Glide/releases/download/v0.16.1/Glide-source-0.16.1.zip) · [Release history](https://github.com/BradChadley/Glide/releases)
-
-The 0.16.1 app passed 294 isolated regression checks, and three independent code reviews ran before release. Production vendor download/signature checks and isolated signed Glide staging passed. Its MSI passed consistency validation and contains no custom installation actions or embedded setup executable. Defender reported no threats on the exact final MSI, app, runtime ZIP and source ZIP. Several real computers together, file transfer, phone access, actual vendor installation and settings preservation through a live upgrade still need user testing; the release report records these limits.
-
-The MSI and launcher do not have a Windows Authenticode publisher certificate. Glide's signed update metadata is a separate protection; it does not establish Windows publisher reputation.
-
-## Retired 0.12.0 installer
-
-The old custom `Glide-Setup.exe` was withdrawn after a Microsoft Defender detection. It remains unavailable. The exact cause is unconfirmed and no vendor false-positive determination was requested. The MSI replaces the custom installer architecture; it does not clear the old file. Do not restore the old installer or disable protection. Negative scans are point-in-time evidence, not a guarantee.
-
-This is a personal project, not an independently audited remote desktop product. No personal settings, credentials, diagnostic reports or private release key are published.
+Glide is a personal project and hasn't had an outside security audit.
